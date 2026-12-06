@@ -15,7 +15,8 @@ RUN pnpm install --prod --frozen-lockfile
 COPY app.js index.html favicon.ico ./
 COPY config-demo.json ./config.json
 
-# 暴露端口
-EXPOSE 23000 23001
+# 暴露端口（与 config-demo.json 的 port 一致，改配置时同步修改）
+EXPOSE 23000
 
+# 可挂载覆盖：-v "$PWD/config.json:/app/config.json:ro"
 CMD ["node", "app.js"]

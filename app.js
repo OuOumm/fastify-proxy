@@ -19,7 +19,7 @@ config.rules.forEach(rule =>
   app.all(`${rule.prefix}*`, (req, reply) => {
     try {
       const path = req.url.slice(rule.prefix.length), url = rule.isDynamic ? new URL(path) : new URL(path, rule.target);
-      reply.from(url.href, { rewriteRequestHeaders: () => ({ host: url.host, referer: url.href, ...rule.headers }) });
+      reply.from(url.href, { rewriteRequestHeaders: () => ({ ...req.headers, host: url.host, referer: url.href, ...rule.headers }) });
     } catch { reply.code(503).type('text/html').send(html.replaceAll('{{name}}', '503 Origin Service Unavailable')); }
   })
 );

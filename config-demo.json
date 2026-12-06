@@ -3,7 +3,7 @@
   "port": 23000,
   "logger": true,
   "ssl": {
-    "enabled": true,
+    "enabled": false,
     "key": "server.key",
     "cert": "server.crt"
   },
